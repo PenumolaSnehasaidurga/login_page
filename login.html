@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Registration Login</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #ffdde1, #ffe6f7, #e6f0ff, #e7ffef);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 35px;
+        border-radius: 20px;
+        width: 380px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #444;
+      }
+
+      .field {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px 12px;
+        border: 2px solid #ddd;
+        margin-bottom: 12px;
+        transition: 0.3s;
+      }
+
+      .field:focus-within {
+        border-color: #8ab4f8;
+        box-shadow: 0 0 6px rgba(138, 180, 248, 0.6);
+      }
+
+      .icon {
+        font-size: 20px;
+        margin-right: 12px;
+      }
+
+      .field input,
+      .field select {
+        border: none;
+        width: 100%;
+        padding: 10px;
+        font-size: 15px;
+        outline: none;
+        background: transparent;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 10px;
+        background: #6a85ff;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #4b63d1;
+      }
+
+      .message {
+        text-align: center;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Event Registration</h2>
+
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg></span
+        ><input type="text" id="name" placeholder="Student Name" />
+      </div>
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg></span
+        ><input type="text" id="college" placeholder="College Name" />
+      </div>
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg
+        ></span>
+        <select id="year">
+          <option value="" disabled selected>Select Year</option>
+          <option>1st Year</option>
+          <option>2nd Year</option>
+          <option>3rd Year</option>
+          <option>4th Year</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg></span
+        ><input type="text" id="branch" placeholder="Branch" />
+      </div>
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg></span
+        ><input type="number" id="phone" placeholder="Phone Number" />
+      </div>
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg></span
+        ><input type="email" id="email" placeholder="Email Address" />
+      </div>
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg></span
+        ><input
+          type="text"
+          id="event"
+          placeholder="Event Name (Hackathon/Utsav)"
+        />
+      </div>
+      <div class="field">
+        <span class="icon"
+          ><svg width="20" height="20">
+            <circle
+              cx="10"
+              cy="10"
+              r="8"
+              stroke="#666"
+              stroke-width="2"
+              fill="none"
+            /></svg></span
+        ><input type="text" id="regId" placeholder="Registration ID" />
+      </div>
+
+      <button onclick="registerStudent()">Register / Login</button>
+
+      <div class="message" id="message"></div>
+    </div>
+
+    <script>
+      function registerStudent() {
+        const name = document.getElementById("name").value;
+        const college = document.getElementById("college").value;
+        const year = document.getElementById("year").value;
+        const branch = document.getElementById("branch").value;
+        const phone = document.getElementById("phone").value;
+        const email = document.getElementById("email").value;
+        const event = document.getElementById("event").value;
+        const regId = document.getElementById("regId").value;
+
+        if (
+          !name ||
+          !college ||
+          !year ||
+          !branch ||
+          !phone ||
+          !email ||
+          !event ||
+          !regId
+        ) {
+          showMsg("Please fill all fields", "red");
+          return;
+        }
+
+        const student = {
+          name,
+          college,
+          year,
+          branch,
+          phone,
+          email,
+          event,
+          regId,
+        };
+        localStorage.setItem(regId, JSON.stringify(student));
+
+        showMsg("Registered Successfully!", "green");
+      }
+
+      function showMsg(msg, color) {
+        const message = document.getElementById("message");
+        message.innerHTML = msg;
+        message.style.color = color;
+      }
+
+      function verifyStudent(regId) {
+        const data = localStorage.getItem(regId);
+        return data ? JSON.parse(data) : null;
+      }
+    </script>
+  </body>
+</html>
